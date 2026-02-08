@@ -1,46 +1,66 @@
-.grid-row {
-    position: relative; // Required for absolute children
-    height: 80px;
-    border-bottom: 1px solid #eee;
+// Variables to keep everything in sync
+$row-height: 80px;
+$header-height: 50px;
+$sidebar-width: 200px;
 
-    .work-order-bar {
-        position: absolute;
-        top: 10px; // Padding from top of row
-        height: 60px;
-        background: #3b82f6; // Default Blue
-        color: white;
-        border-radius: 4px;
-        padding: 8px;
-        font-size: 0.85rem;
-        z-index: 5;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+.timeline-wrapper {
+    display: flex;
+    height: 600px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    box-sizing: border-box;
+}
 
-        &.complete {
-            background: #10b981;
-        }
+.timeline-sidebar {
+    width: $sidebar-width;
+    flex-shrink: 0;
+    background: #f8f9fa;
+    border-right: 2px solid #eee;
+    z-index: 10;
 
-        &.blocked {
-            background: #f59e0b;
-        }
-
-        &.in-progress {
-            background: #8b5cf6;
-        }
-
-        &.conflict {
-            border: 2px solid #ff4d4f;
-            box-shadow: 0 0 8px rgba(255, 77, 79, 0.4);
-
-            // Add a subtle striped background to indicate an error state
-            background-image: repeating-linear-gradient(45deg,
-                    transparent,
-                    transparent 10px,
-                    rgba(255, 77, 79, 0.1) 10px,
-                    rgba(255, 77, 79, 0.2) 20px);
-        }
+    .sidebar-header {
+        height: $header-height;
+        padding: 10px;
+        font-weight: bold;
+        border-bottom: 1px solid #ddd;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
     }
+
+    .sidebar-row {
+        height: $row-height;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+    }
+}
+
+.timeline-grid-container {
+    flex-grow: 1;
+    overflow-x: auto;
+    overflow-y: auto;
+    background-color: white;
+}
+
+.timeline-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.timeline-header {
+    display: flex;
+    height: $header-height;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    border-bottom: 1px solid #ddd;
+    box-sizing: border-box;
 }
 
 .time-column-header {
@@ -49,67 +69,61 @@
     padding: 10px;
     font-size: 0.75rem;
     color: #666;
-}
-
-.timeline-wrapper {
-    display: flex; // Put Sidebar and Grid side-by-side
-    height: 600px; // Fixed height for internal scrolling
-    border: 1px solid #ddd;
-    overflow: hidden; // Keep scrollbars inside the grid
-}
-
-.timeline-sidebar {
-    width: 200px;
-    flex-shrink: 0; // Don't let the sidebar squish
-    background: #f8f9fa;
-    border-right: 2px solid #eee;
-    z-index: 10;
-
-    .sidebar-header {
-        height: 50px;
-        padding: 10px;
-        font-weight: bold;
-        border-bottom: 1px solid #ddd;
-    }
-
-    .sidebar-row {
-        height: 80px;
-        padding: 10px;
-        border-bottom: 1px solid #eee;
-        display: flex;
-        align-items: center;
-    }
-}
-
-.timeline-grid-container {
-    flex-grow: 1;
-    overflow-x: auto; // This allows horizontal scrolling for the dates
-    overflow-y: auto;
-}
-
-.timeline-content {
-    position: relative; // Essential for absolute positioning of bars
     display: flex;
-    flex-direction: column;
-}
-
-.timeline-header {
-    display: flex; // Line up dates in a row
-    height: 50px;
-    background: white;
-    position: sticky; // Keep dates at the top while scrolling down
-    top: 0;
-    z-index: 9;
-    border-bottom: 1px solid #ddd;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
 .timeline-body {
     position: relative;
+    display: flex;
+    flex-direction: column;
 
     .grid-row {
-        position: relative; // Bars are absolute relative to THIS row
-        height: 80px; // Must match .sidebar-row height
+        position: relative;
+        height: $row-height;
         border-bottom: 1px solid #f0f0f0;
         width: 100%;
+        box-sizing: border-box;
+
+        .work-order-bar {
+            position: absolute;
+            top: 10px; // Centers 60px bar in 80px row
+            height: 60px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 4px;
+            padding: 8px;
+            font-size: 0.85rem;
+            z-index: 5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-sizing: border-box;
+            transition: transform 0.1s ease;
+
+            &.complete {
+                background: #10b981;
+            }
+
+            &.blocked {
+                background: #f59e0b;
+            }
+
+            &.in-progress {
+                background: #8b5cf6;
+            }
+
+            &.conflict {
+                border: 2px solid #ff4d4f;
+                box-shadow: 0 0 8px rgba(255, 77, 79, 0.4);
+                background-image: repeating-linear-gradient(45deg,
+                        transparent,
+                        transparent 10px,
+                        rgba(255, 77, 79, 0.1) 10px,
+                        rgba(255, 77, 79, 0.2) 20px);
+            }
+        }
     }
 }
