@@ -28,6 +28,18 @@
         &.in-progress {
             background: #8b5cf6;
         }
+
+        &.conflict {
+            border: 2px solid #ff4d4f;
+            box-shadow: 0 0 8px rgba(255, 77, 79, 0.4);
+
+            // Add a subtle striped background to indicate an error state
+            background-image: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255, 77, 79, 0.1) 10px,
+                    rgba(255, 77, 79, 0.2) 20px);
+        }
     }
 }
 
@@ -37,4 +49,67 @@
     padding: 10px;
     font-size: 0.75rem;
     color: #666;
+}
+
+.timeline-wrapper {
+    display: flex; // Put Sidebar and Grid side-by-side
+    height: 600px; // Fixed height for internal scrolling
+    border: 1px solid #ddd;
+    overflow: hidden; // Keep scrollbars inside the grid
+}
+
+.timeline-sidebar {
+    width: 200px;
+    flex-shrink: 0; // Don't let the sidebar squish
+    background: #f8f9fa;
+    border-right: 2px solid #eee;
+    z-index: 10;
+
+    .sidebar-header {
+        height: 50px;
+        padding: 10px;
+        font-weight: bold;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .sidebar-row {
+        height: 80px;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+    }
+}
+
+.timeline-grid-container {
+    flex-grow: 1;
+    overflow-x: auto; // This allows horizontal scrolling for the dates
+    overflow-y: auto;
+}
+
+.timeline-content {
+    position: relative; // Essential for absolute positioning of bars
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-header {
+    display: flex; // Line up dates in a row
+    height: 50px;
+    background: white;
+    position: sticky; // Keep dates at the top while scrolling down
+    top: 0;
+    z-index: 9;
+    border-bottom: 1px solid #ddd;
+}
+
+.timeline-body {
+    position: relative;
+
+    .grid-row {
+        position: relative; // Bars are absolute relative to THIS row
+        height: 80px; // Must match .sidebar-row height
+        border-bottom: 1px solid #f0f0f0;
+        width: 100%;
+    }
 }

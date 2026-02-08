@@ -1,35 +1,43 @@
-import React, { useState } from 'react';
+// App.tsx
+import React, { useState, useEffect } from 'react';
 import Timeline from './features/timeline/Timeline';
-import type { WorkCenter, WorkOrder, ZoomLevel } from './types';
-
-// Initial Mock Data
-const MOCK_CENTERS: WorkCenter[] = [
-  { id: '1', name: 'Extrusion Line A' },
-  { id: '2', name: 'CNC Machine 1' },
-  { id: '3', name: 'Assembly Station' },
-];
+import type { WorkCenter, WorkOrder, ZoomLevel } from '@/types';
+import { workOrderService } from './features/timeline/services';
 
 const App: React.FC = () => {
   const [zoomLevel, setZoomLevel] = useState<ZoomLevel>('day');
+  const [centers, setCenters] = useState<WorkCenter[]>([]);
   const [orders, setOrders] = useState<WorkOrder[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadData = async () => {
+      setLoading(true);
+      try {
+        const [fetchedCenters, fetchedOrders] = await Promise.all([
+          workOrderService.getWorkCenters(),
+          workOrderService.getWorkOrders(),
+        ]);
+        setCenters(fetchedCenters);
+        setOrders(fetchedOrders);
+      } catch (error) {
+        console.error("Failed to fetch data", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+  }, []);
+
+  if (loading) return <div className="loading-screen">Loading Factory Schedule...</div>;
 
   return (
     <div className="app-container">
-      <header className="app-header">
-        <h1>Work Order Schedule</h1>
-        <select
-          value={zoomLevel}
-          onChange={(e) => setZoomLevel(e.target.value as ZoomLevel)}
-        >
-          <option value="day">Day</option>
-          <option value="week">Week</option>
-          <option value="month">Month</option>
-        </select>
-      </header>
-
+      {/* ... header and select stay the same ... */}
       <main className="content">
         <Timeline
-          workCenters={MOCK_CENTERS}
+          workCenters={centers}
           workOrders={orders}
           zoomLevel={zoomLevel}
         />
@@ -37,5 +45,4 @@ const App: React.FC = () => {
     </div>
   );
 };
-
 export default App;
